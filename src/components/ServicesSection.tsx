@@ -1,4 +1,4 @@
-import { Building2, Home, Road, Wrench, Ruler, HardHat } from "lucide-react";
+import { Building2, Home, Route, Wrench, Ruler, HardHat } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 
 const services = [
