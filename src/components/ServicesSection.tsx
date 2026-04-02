@@ -13,7 +13,7 @@ const services = [
     description: "Immeubles de bureaux, centres commerciaux et bâtiments industriels clés en main.",
   },
   {
-    icon: Road,
+    icon: Route,
     title: "Infrastructures",
     description: "Routes, ponts et ouvrages d'art contribuant au désenclavement du pays.",
   },
