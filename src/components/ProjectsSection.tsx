@@ -1,28 +1,6 @@
-import projectResidential from "@/assets/project-residential.jpg";
-import projectCommercial from "@/assets/project-commercial.jpg";
-import projectInfra from "@/assets/project-infrastructure.jpg";
+import { Link } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
-
-const projects = [
-  {
-    image: projectResidential,
-    title: "Villa Moderne Gombe",
-    category: "Résidentiel",
-    location: "Kinshasa",
-  },
-  {
-    image: projectCommercial,
-    title: "Centre d'Affaires Lubumbashi",
-    category: "Commercial",
-    location: "Lubumbashi",
-  },
-  {
-    image: projectInfra,
-    title: "Route Nationale RN1",
-    category: "Infrastructure",
-    location: "Matadi - Kinshasa",
-  },
-];
+import { projects } from "@/data/projects";
 
 const ProjectsSection = () => {
   return (
@@ -40,9 +18,13 @@ const ProjectsSection = () => {
 
         <div className="grid md:grid-cols-3 gap-6">
           {projects.map((project) => (
-            <div key={project.title} className="group relative rounded-2xl overflow-hidden cursor-pointer">
+            <Link
+              key={project.slug}
+              to={`/projets/${project.slug}`}
+              className="group relative rounded-2xl overflow-hidden cursor-pointer"
+            >
               <img
-                src={project.image}
+                src={project.images[0]}
                 alt={project.title}
                 className="w-full aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
@@ -57,7 +39,7 @@ const ProjectsSection = () => {
                 <h3 className="text-xl font-bold text-primary-foreground font-sans">{project.title}</h3>
                 <p className="text-sm text-primary-foreground/70 mt-1">{project.location}</p>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>
