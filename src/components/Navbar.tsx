@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { Menu, X, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link, useLocation } from "react-router-dom";
 
 const navLinks = [
-  { label: "Accueil", href: "#accueil" },
-  { label: "À propos", href: "#apropos" },
-  { label: "Services", href: "#services" },
-  { label: "Projets", href: "#projets" },
-  { label: "Contact", href: "#contact" },
+  { label: "Accueil", href: "#accueil", route: false },
+  { label: "À propos", href: "#apropos", route: false },
+  { label: "Services", href: "#services", route: false },
+  { label: "Projets", href: "/projets", route: true },
+  { label: "Contact", href: "#contact", route: false },
 ];
 
 const Navbar = () => {
