@@ -4,11 +4,11 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 
 const navLinks = [
-  { label: "Accueil", href: "#accueil", route: false },
-  { label: "À propos", href: "#apropos", route: false },
-  { label: "Services", href: "#services", route: false },
-  { label: "Projets", href: "/projets", route: true },
-  { label: "Contact", href: "#contact", route: false },
+  { label: "Accueil", href: "/" },
+  { label: "À propos", href: "/a-propos" },
+  { label: "Services", href: "/services" },
+  { label: "Projets", href: "/projets" },
+  { label: "Contact", href: "/contact" },
 ];
 
 const Navbar = () => {
@@ -23,28 +23,20 @@ const Navbar = () => {
 
         {/* Desktop */}
         <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) =>
-            link.route ? (
-              <Link
-                key={link.href}
-                to={link.href}
-                className="text-sm font-medium text-secondary-foreground/80 hover:text-primary transition-colors"
-              >
-                {link.label}
-              </Link>
-            ) : (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-sm font-medium text-secondary-foreground/80 hover:text-primary transition-colors"
-              >
-                {link.label}
-              </a>
-            )
-          )}
-          <Button size="sm" className="gap-2">
-            <Phone className="w-4 h-4" />
-            Appelez-nous
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              to={link.href}
+              className="text-sm font-medium text-secondary-foreground/80 hover:text-primary transition-colors"
+            >
+              {link.label}
+            </Link>
+          ))}
+          <Button asChild size="sm" className="gap-2">
+            <Link to="/contact">
+              <Phone className="w-4 h-4" />
+              Appelez-nous
+            </Link>
           </Button>
         </div>
 
@@ -60,27 +52,16 @@ const Navbar = () => {
       {/* Mobile menu */}
       {isOpen && (
         <div className="md:hidden bg-secondary border-t border-secondary pb-4">
-          {navLinks.map((link) =>
-            link.route ? (
-              <Link
-                key={link.href}
-                to={link.href}
-                onClick={() => setIsOpen(false)}
-                className="block px-6 py-3 text-secondary-foreground/80 hover:text-primary transition-colors"
-              >
-                {link.label}
-              </Link>
-            ) : (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setIsOpen(false)}
-                className="block px-6 py-3 text-secondary-foreground/80 hover:text-primary transition-colors"
-              >
-                {link.label}
-              </a>
-            )
-          )}
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              to={link.href}
+              onClick={() => setIsOpen(false)}
+              className="block px-6 py-3 text-secondary-foreground/80 hover:text-primary transition-colors"
+            >
+              {link.label}
+            </Link>
+          ))}
         </div>
       )}
     </nav>
