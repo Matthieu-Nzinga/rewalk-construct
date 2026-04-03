@@ -1,4 +1,5 @@
 import { CheckCircle } from "lucide-react";
+import AnimatedSection from "@/components/AnimatedSection";
 
 const values = [
   "Qualité et rigueur dans chaque projet",
@@ -14,7 +15,7 @@ const AboutSection = () => {
     <section id="apropos" className="py-20 md:py-28 bg-background">
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div>
+          <AnimatedSection>
             <span className="text-sm font-semibold text-primary uppercase tracking-wider">À propos</span>
             <h2 className="text-3xl md:text-5xl font-serif font-bold text-foreground mt-3 mb-6">
               Une entreprise engagée pour le développement de la RDC
@@ -37,18 +38,20 @@ const AboutSection = () => {
                 </div>
               ))}
             </div>
-          </div>
+          </AnimatedSection>
 
-          <div className="relative">
-            <div className="bg-muted rounded-2xl aspect-square flex items-center justify-center overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-secondary/20 rounded-2xl" />
-              <div className="relative text-center p-8">
-                <div className="text-7xl md:text-8xl font-serif font-bold text-primary">15+</div>
-                <div className="text-xl text-foreground font-medium mt-2">Années d'excellence</div>
-                <div className="text-muted-foreground mt-2">dans la construction en RDC</div>
+          <AnimatedSection delay={200}>
+            <div className="relative">
+              <div className="bg-muted rounded-2xl aspect-square flex items-center justify-center overflow-hidden">
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-secondary/20 rounded-2xl" />
+                <div className="relative text-center p-8">
+                  <div className="text-7xl md:text-8xl font-serif font-bold text-primary">15+</div>
+                  <div className="text-xl text-foreground font-medium mt-2">Années d'excellence</div>
+                  <div className="text-muted-foreground mt-2">dans la construction en RDC</div>
+                </div>
               </div>
             </div>
-          </div>
+          </AnimatedSection>
         </div>
       </div>
     </section>
