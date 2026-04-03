@@ -1,5 +1,6 @@
 import { Star, Quote } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import AnimatedSection from "@/components/AnimatedSection";
 
 const testimonials = [
   {
@@ -44,46 +45,49 @@ const TestimonialsSection = () => {
   return (
     <section className="py-20 md:py-28 bg-muted/50">
       <div className="container mx-auto px-4">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-sm font-semibold text-primary uppercase tracking-wider">Témoignages</span>
-          <h2 className="text-3xl md:text-5xl font-serif font-bold text-foreground mt-3 mb-4">
-            Ce que disent nos clients
-          </h2>
-          <p className="text-muted-foreground">
-            La satisfaction de nos clients est notre plus grande fierté. Découvrez leurs retours d'expérience.
-          </p>
-        </div>
+        <AnimatedSection>
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <span className="text-sm font-semibold text-primary uppercase tracking-wider">Témoignages</span>
+            <h2 className="text-3xl md:text-5xl font-serif font-bold text-foreground mt-3 mb-4">
+              Ce que disent nos clients
+            </h2>
+            <p className="text-muted-foreground">
+              La satisfaction de nos clients est notre plus grande fierté. Découvrez leurs retours d'expérience.
+            </p>
+          </div>
+        </AnimatedSection>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {testimonials.map((t) => (
-            <Card key={t.name} className="border-border/50 hover:border-primary/30 hover:shadow-lg transition-all duration-300">
-              <CardContent className="p-6">
-                <Quote className="w-8 h-8 text-primary/20 mb-4" />
+          {testimonials.map((t, i) => (
+            <AnimatedSection key={t.name} delay={i * 100}>
+              <Card className="border-border/50 hover:border-primary/30 hover:shadow-lg transition-all duration-300 h-full">
+                <CardContent className="p-6">
+                  <Quote className="w-8 h-8 text-primary/20 mb-4" />
 
-                {/* Stars */}
-                <div className="flex gap-1 mb-4">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star
-                      key={i}
-                      className={`w-4 h-4 ${
-                        i < t.rating
-                          ? "text-primary fill-primary"
-                          : "text-muted-foreground/30"
-                      }`}
-                    />
-                  ))}
-                </div>
+                  <div className="flex gap-1 mb-4">
+                    {Array.from({ length: 5 }).map((_, j) => (
+                      <Star
+                        key={j}
+                        className={`w-4 h-4 ${
+                          j < t.rating
+                            ? "text-primary fill-primary"
+                            : "text-muted-foreground/30"
+                        }`}
+                      />
+                    ))}
+                  </div>
 
-                <p className="text-sm text-muted-foreground leading-relaxed mb-6">
-                  "{t.text}"
-                </p>
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-6">
+                    "{t.text}"
+                  </p>
 
-                <div className="border-t border-border pt-4">
-                  <div className="font-semibold text-foreground text-sm">{t.name}</div>
-                  <div className="text-xs text-muted-foreground mt-0.5">{t.role}</div>
-                </div>
-              </CardContent>
-            </Card>
+                  <div className="border-t border-border pt-4">
+                    <div className="font-semibold text-foreground text-sm">{t.name}</div>
+                    <div className="text-xs text-muted-foreground mt-0.5">{t.role}</div>
+                  </div>
+                </CardContent>
+              </Card>
+            </AnimatedSection>
           ))}
         </div>
       </div>

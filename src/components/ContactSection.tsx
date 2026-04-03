@@ -2,13 +2,14 @@ import { MapPin, Phone, Mail, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import AnimatedSection from "@/components/AnimatedSection";
 
 const ContactSection = () => {
   return (
     <section id="contact" className="py-20 md:py-28 bg-muted/50">
       <div className="container mx-auto px-4">
         <div className="grid lg:grid-cols-2 gap-12">
-          <div>
+          <AnimatedSection>
             <span className="text-sm font-semibold text-primary uppercase tracking-wider">Contact</span>
             <h2 className="text-3xl md:text-5xl font-serif font-bold text-foreground mt-3 mb-6">
               Parlons de votre projet
@@ -36,23 +37,25 @@ const ContactSection = () => {
                 </div>
               ))}
             </div>
-          </div>
+          </AnimatedSection>
 
-          <div className="bg-card rounded-2xl p-6 md:p-8 shadow-sm border">
-            <h3 className="text-xl font-semibold text-foreground mb-6 font-sans">Demandez un devis gratuit</h3>
-            <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
-              <div className="grid sm:grid-cols-2 gap-4">
-                <Input placeholder="Votre nom" />
-                <Input placeholder="Téléphone" />
-              </div>
-              <Input placeholder="Adresse email" type="email" />
-              <Input placeholder="Type de projet" />
-              <Textarea placeholder="Décrivez votre projet..." rows={4} />
-              <Button className="w-full" size="lg">
-                Envoyer la demande
-              </Button>
-            </form>
-          </div>
+          <AnimatedSection delay={200}>
+            <div className="bg-card rounded-2xl p-6 md:p-8 shadow-sm border">
+              <h3 className="text-xl font-semibold text-foreground mb-6 font-sans">Demandez un devis gratuit</h3>
+              <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <Input placeholder="Votre nom" />
+                  <Input placeholder="Téléphone" />
+                </div>
+                <Input placeholder="Adresse email" type="email" />
+                <Input placeholder="Type de projet" />
+                <Textarea placeholder="Décrivez votre projet..." rows={4} />
+                <Button className="w-full" size="lg">
+                  Envoyer la demande
+                </Button>
+              </form>
+            </div>
+          </AnimatedSection>
         </div>
       </div>
     </section>
