@@ -1,17 +1,42 @@
+import { useState, useEffect, useCallback } from "react";
 import { ArrowRight, HardHat } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import heroImg from "@/assets/hero-construction.jpg";
+import { Link } from "react-router-dom";
+import heroImg1 from "@/assets/hero-construction.jpg";
+import heroImg2 from "@/assets/hero-carousel-2.jpg";
+import heroImg3 from "@/assets/hero-carousel-3.jpg";
+import heroImg4 from "@/assets/hero-carousel-4.jpg";
+
+const images = [heroImg1, heroImg2, heroImg3, heroImg4];
 
 const HeroSection = () => {
+  const [current, setCurrent] = useState(0);
+
+  const next = useCallback(() => {
+    setCurrent((prev) => (prev + 1) % images.length);
+  }, []);
+
+  useEffect(() => {
+    const timer = setInterval(next, 5000);
+    return () => clearInterval(timer);
+  }, [next]);
+
   return (
-    <section id="accueil" className="relative min-h-screen flex items-center">
-      <img
-        src={heroImg}
-        alt="Chantier de construction Rewalk Construct"
-        className="absolute inset-0 w-full h-full object-cover"
-        width={1920}
-        height={1080}
-      />
+    <section id="accueil" className="relative min-h-screen flex items-center overflow-hidden">
+      {/* Carousel images */}
+      {images.map((img, i) => (
+        <img
+          key={i}
+          src={img}
+          alt={`Rewalk Construct - image ${i + 1}`}
+          className="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000"
+          style={{ opacity: i === current ? 1 : 0 }}
+          width={1920}
+          height={1080}
+          {...(i === 0 ? {} : { loading: "lazy" as const })}
+        />
+      ))}
+
       <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, hsla(220,25%,14%,0.88), hsla(35,90%,50%,0.25))" }} />
 
       <div className="container mx-auto px-4 relative z-10 pt-20">
@@ -34,12 +59,14 @@ const HeroSection = () => {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4">
-            <Button size="lg" className="gap-2 text-base px-8">
-              Découvrir nos projets
-              <ArrowRight className="w-5 h-5" />
+            <Button asChild size="lg" className="gap-2 text-base px-8">
+              <Link to="/projets">
+                Découvrir nos projets
+                <ArrowRight className="w-5 h-5" />
+              </Link>
             </Button>
-            <Button size="lg" variant="outline" className="text-base px-8 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
-              Demander un devis
+            <Button asChild size="lg" variant="outline" className="text-base px-8 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
+              <Link to="/contact">Demander un devis</Link>
             </Button>
           </div>
 
@@ -54,6 +81,20 @@ const HeroSection = () => {
                 <div className="text-2xl md:text-3xl font-bold text-primary">{stat.value}</div>
                 <div className="text-sm text-primary-foreground/60 mt-1">{stat.label}</div>
               </div>
+            ))}
+          </div>
+
+          {/* Carousel dots */}
+          <div className="flex gap-2 mt-8">
+            {images.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => setCurrent(i)}
+                className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
+                  i === current ? "bg-primary w-8" : "bg-primary-foreground/40"
+                }`}
+                aria-label={`Image ${i + 1}`}
+              />
             ))}
           </div>
         </div>
