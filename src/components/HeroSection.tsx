@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { ArrowRight, HardHat } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
@@ -8,6 +8,49 @@ import heroImg3 from "@/assets/hero-carousel-3.jpg";
 import heroImg4 from "@/assets/hero-carousel-4.jpg";
 
 const images = [heroImg1, heroImg2, heroImg3, heroImg4];
+
+function useCountUp(target: number, duration = 2000) {
+  const [count, setCount] = useState(0);
+  const ref = useRef<HTMLDivElement>(null);
+  const started = useRef(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !started.current) {
+          started.current = true;
+          const start = performance.now();
+          const step = (now: number) => {
+            const progress = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            setCount(Math.floor(eased * target));
+            if (progress < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        }
+      },
+      { threshold: 0.5 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [target, duration]);
+
+  return { count, ref };
+}
+
+function AnimatedStat({ value, label }: { value: string; label: string }) {
+  const num = parseInt(value);
+  const suffix = value.replace(/\d+/, "");
+  const { count, ref } = useCountUp(num);
+  return (
+    <div ref={ref}>
+      <div className="text-2xl md:text-3xl font-bold text-primary">{count}{suffix}</div>
+      <div className="text-sm text-primary-foreground/60 mt-1">{label}</div>
+    </div>
+  );
+}
 
 const HeroSection = () => {
   const [current, setCurrent] = useState(0);
