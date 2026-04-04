@@ -1,3 +1,13 @@
+import { Link } from "react-router-dom";
+
+const footerLinks = [
+  { label: "Accueil", to: "/" },
+  { label: "À propos", to: "/a-propos" },
+  { label: "Services", to: "/services" },
+  { label: "Projets", to: "/projets" },
+  { label: "Contact", to: "/contact" },
+];
+
 const Footer = () => {
   return (
     <footer className="bg-secondary text-secondary-foreground py-12">
@@ -14,10 +24,10 @@ const Footer = () => {
           <div>
             <h4 className="font-semibold mb-3 text-sm uppercase tracking-wider text-secondary-foreground/80">Liens rapides</h4>
             <div className="space-y-2">
-              {["Accueil", "À propos", "Services", "Projets", "Contact"].map((l) => (
-                <a key={l} href={`#${l.toLowerCase().replace("à propos", "apropos")}`} className="block text-sm text-secondary-foreground/60 hover:text-primary transition-colors">
-                  {l}
-                </a>
+              {footerLinks.map((link) => (
+                <Link key={link.to} to={link.to} className="block text-sm text-secondary-foreground/60 hover:text-primary transition-colors">
+                  {link.label}
+                </Link>
               ))}
             </div>
           </div>
@@ -25,7 +35,7 @@ const Footer = () => {
             <h4 className="font-semibold mb-3 text-sm uppercase tracking-wider text-secondary-foreground/80">Services</h4>
             <div className="space-y-2">
               {["Construction résidentielle", "Construction commerciale", "Infrastructures", "Rénovation"].map((s) => (
-                <span key={s} className="block text-sm text-secondary-foreground/60">{s}</span>
+                <Link key={s} to="/services" className="block text-sm text-secondary-foreground/60 hover:text-primary transition-colors">{s}</Link>
               ))}
             </div>
           </div>
