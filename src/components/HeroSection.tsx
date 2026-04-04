@@ -120,10 +120,7 @@ const HeroSection = () => {
               { value: "120+", label: "Projets réalisés" },
               { value: "50+", label: "Employés qualifiés" },
             ].map((stat) => (
-              <div key={stat.label}>
-                <div className="text-2xl md:text-3xl font-bold text-primary">{stat.value}</div>
-                <div className="text-sm text-primary-foreground/60 mt-1">{stat.label}</div>
-              </div>
+              <AnimatedStat key={stat.label} value={stat.value} label={stat.label} />
             ))}
           </div>
 
