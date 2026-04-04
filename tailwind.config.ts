@@ -13,7 +13,7 @@ export default {
       },
     },
     fontFamily: {
-      sans: ['Inter', 'sans-serif'],
+      sans: ['Sen', 'sans-serif'],
       serif: ['Playfair Display', 'serif'],
     },
     extend: {
