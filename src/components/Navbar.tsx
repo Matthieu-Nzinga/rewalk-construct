@@ -33,10 +33,10 @@ const Navbar = () => {
             </Link>
           ))}
           <Button asChild size="sm" className="gap-2">
-            <Link to="/contact">
+            <a href="tel:+243000000000">
               <Phone className="w-4 h-4" />
               Appelez-nous
-            </Link>
+            </a>
           </Button>
         </div>
 
