@@ -3,8 +3,38 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import AnimatedSection from "@/components/AnimatedSection";
+import { useState } from "react";
+import { toast } from "sonner";
+import emailjs from "emailjs-com";
 
 const ContactSection = () => {
+  const [loading, setLoading] = useState(false);
+
+  const sendEmail = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setLoading(true);
+
+    const form = e.currentTarget;
+    const templateParams = {
+      prénom: (form.elements.namedItem("prénom") as HTMLInputElement).value,
+      nom: (form.elements.namedItem("nom") as HTMLInputElement).value,
+      email: (form.elements.namedItem("email") as HTMLInputElement).value,
+      téléphone: (form.elements.namedItem("téléphone") as HTMLInputElement).value,
+      message: (form.elements.namedItem("message") as HTMLTextAreaElement).value,
+    };
+
+    emailjs
+      .send("service_tbn0i2l", "template_br1fryw", templateParams, "y4ocHgMv-GwYUoxFf")
+      .then(() => {
+        toast.success("Votre message a été envoyé avec succès !");
+        form.reset();
+      })
+      .catch(() => {
+        toast.error("Erreur lors de l'envoi du message. Veuillez réessayer.");
+      })
+      .finally(() => setLoading(false));
+  };
+
   return (
     <section id="contact" className="py-20 md:py-28 bg-muted/50">
       <div className="container mx-auto px-4">
@@ -42,16 +72,16 @@ const ContactSection = () => {
           <AnimatedSection delay={200}>
             <div className="bg-card rounded-2xl p-6 md:p-8 shadow-sm border">
               <h3 className="text-xl font-semibold text-foreground mb-6 font-sans">Demandez un devis gratuit</h3>
-              <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
+              <form className="space-y-4" onSubmit={sendEmail}>
                 <div className="grid sm:grid-cols-2 gap-4">
-                  <Input placeholder="Votre nom" />
-                  <Input placeholder="Téléphone" />
+                  <Input name="prénom" placeholder="Votre prénom" required />
+                  <Input name="nom" placeholder="Votre nom" required />
                 </div>
-                <Input placeholder="Adresse email" type="email" />
-                <Input placeholder="Type de projet" />
-                <Textarea placeholder="Décrivez votre projet..." rows={4} />
-                <Button className="w-full" size="lg">
-                  Envoyer la demande
+                <Input name="email" placeholder="Adresse email" type="email" required />
+                <Input name="téléphone" placeholder="Téléphone" />
+                <Textarea name="message" placeholder="Décrivez votre projet..." rows={4} required />
+                <Button className="w-full" size="lg" type="submit" disabled={loading}>
+                  {loading ? "Envoi en cours..." : "Envoyer la demande"}
                 </Button>
               </form>
             </div>
