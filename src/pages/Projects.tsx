@@ -9,6 +9,7 @@ import SEO from "@/components/SEO";
 const Projects = () => {
   return (
     <div className="min-h-screen bg-background">
+      <SEO title="Projets" description="Explorez les projets de construction réalisés par Rewalk Construct en RDC : villas, centres d'affaires et infrastructures routières." />
       <Navbar />
 
       {/* Hero */}

@@ -46,6 +46,7 @@ const team = [
 const About = () => {
   return (
     <div className="min-h-screen bg-background">
+      <SEO title="À propos" description="Découvrez Rewalk Construct, entreprise de construction en RDC. Notre histoire, nos valeurs, notre équipe et notre engagement pour des infrastructures de qualité." />
       <Navbar />
 
       {/* Hero */}

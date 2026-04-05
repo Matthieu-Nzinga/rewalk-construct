@@ -57,6 +57,7 @@ const Gallery = () => {
 
   return (
     <div className="min-h-screen">
+      <SEO title="Galerie" description="Galerie photos des chantiers et projets terminés de Rewalk Construct en RDC. Construction, rénovation et infrastructures." />
       <Navbar />
 
       {/* Header */}

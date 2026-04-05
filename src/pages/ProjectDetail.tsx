@@ -40,6 +40,7 @@ const ProjectDetail = () => {
 
   return (
     <div className="min-h-screen">
+      <SEO title={project.title} description={project.description.slice(0, 155)} />
       <Navbar />
 
       {/* Hero */}

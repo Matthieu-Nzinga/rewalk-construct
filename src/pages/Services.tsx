@@ -78,6 +78,7 @@ const services = [
 const Services = () => {
   return (
     <div className="min-h-screen bg-background">
+      <SEO title="Services" description="Construction résidentielle, commerciale, infrastructures routières et rénovation en RDC. Découvrez les services de Rewalk Construct." />
       <Navbar />
 
       {/* Hero */}

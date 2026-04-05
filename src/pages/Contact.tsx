@@ -39,6 +39,7 @@ const Contact = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO title="Contact" description="Contactez Rewalk Construct pour un devis gratuit. Construction résidentielle, commerciale et infrastructures en RDC." />
       <Navbar />
 
       <section className="pt-28 pb-16 md:pt-36 md:pb-20 bg-secondary">
