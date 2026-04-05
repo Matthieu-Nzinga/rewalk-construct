@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { Facebook, Instagram, Twitter } from "lucide-react";
 
 const footerLinks = [
   { label: "Accueil", to: "/" },
@@ -38,6 +39,23 @@ const Footer = () => {
               {["Construction résidentielle", "Construction commerciale", "Infrastructures", "Rénovation"].map((s) => (
                 <Link key={s} to="/services" className="block text-sm text-secondary-foreground/60 hover:text-primary transition-colors">{s}</Link>
               ))}
+            </div>
+          </div>
+          <div>
+            <h4 className="font-semibold mb-3 text-sm uppercase tracking-wider text-secondary-foreground/80">Suivez-nous</h4>
+            <div className="flex gap-3">
+              <span className="w-9 h-9 rounded-full bg-secondary-foreground/10 flex items-center justify-center text-secondary-foreground/60 hover:text-primary hover:bg-primary/10 transition-colors cursor-pointer">
+                <Facebook className="w-4 h-4" />
+              </span>
+              <span className="w-9 h-9 rounded-full bg-secondary-foreground/10 flex items-center justify-center text-secondary-foreground/60 hover:text-primary hover:bg-primary/10 transition-colors cursor-pointer">
+                <Instagram className="w-4 h-4" />
+              </span>
+              <span className="w-9 h-9 rounded-full bg-secondary-foreground/10 flex items-center justify-center text-secondary-foreground/60 hover:text-primary hover:bg-primary/10 transition-colors cursor-pointer">
+                <Twitter className="w-4 h-4" />
+              </span>
+              <span className="w-9 h-9 rounded-full bg-secondary-foreground/10 flex items-center justify-center text-secondary-foreground/60 hover:text-primary hover:bg-primary/10 transition-colors cursor-pointer">
+                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.87a8.16 8.16 0 0 0 4.77 1.52V7a4.84 4.84 0 0 1-1.01-.31z"/></svg>
+              </span>
             </div>
           </div>
         </div>
