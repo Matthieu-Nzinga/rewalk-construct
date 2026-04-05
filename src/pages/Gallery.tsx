@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { X } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import SEO from "@/components/SEO";
 import Footer from "@/components/Footer";
 import AnimatedSection from "@/components/AnimatedSection";
 
@@ -56,6 +57,7 @@ const Gallery = () => {
 
   return (
     <div className="min-h-screen">
+      <SEO title="Galerie" description="Galerie photos des chantiers et projets terminés de Rewalk Construct en RDC. Construction, rénovation et infrastructures." />
       <Navbar />
 
       {/* Header */}
