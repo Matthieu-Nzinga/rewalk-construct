@@ -4,6 +4,7 @@ import { ArrowLeft } from "lucide-react";
 import { projects } from "@/data/projects";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import SEO from "@/components/SEO";
 
 const Projects = () => {
   return (

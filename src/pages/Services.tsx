@@ -1,3 +1,4 @@
+import SEO from "@/components/SEO";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Building2, Home, Route, Wrench, Ruler, HardHat, ArrowRight } from "lucide-react";
