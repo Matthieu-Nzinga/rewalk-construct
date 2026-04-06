@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { ArrowRight, HardHat } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
@@ -6,6 +6,7 @@ import heroImg1 from "@/assets/hero-construction.jpg";
 import heroImg2 from "@/assets/hero-carousel-2.jpg";
 import heroImg3 from "@/assets/hero-carousel-3.jpg";
 import heroImg4 from "@/assets/hero-carousel-4.jpg";
+import { useRef } from "react";
 
 const images = [heroImg1, heroImg2, heroImg3, heroImg4];
 
@@ -54,6 +55,7 @@ function AnimatedStat({ value, label }: { value: string; label: string }) {
 
 const HeroSection = () => {
   const [current, setCurrent] = useState(0);
+  const [loaded, setLoaded] = useState(false);
 
   const next = useCallback(() => {
     setCurrent((prev) => (prev + 1) % images.length);
@@ -63,6 +65,11 @@ const HeroSection = () => {
     const timer = setInterval(next, 5000);
     return () => clearInterval(timer);
   }, [next]);
+
+  useEffect(() => {
+    const t = setTimeout(() => setLoaded(true), 100);
+    return () => clearTimeout(t);
+  }, []);
 
   return (
     <section id="accueil" className="relative min-h-screen flex items-center overflow-hidden">
@@ -84,37 +91,57 @@ const HeroSection = () => {
 
       <div className="container mx-auto px-4 relative z-10 pt-20">
         <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 bg-primary/20 border border-primary/30 rounded-full px-4 py-2 mb-6">
+          <div
+            className={`inline-flex items-center gap-2 bg-primary/20 border border-primary/30 rounded-full px-4 py-2 mb-6 transition-all duration-700 ${
+              loaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+            }`}
+          >
             <HardHat className="w-4 h-4 text-primary" />
             <span className="text-sm font-medium text-primary">Entreprise de construction en RDC</span>
           </div>
 
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif font-bold text-primary-foreground leading-tight mb-6">
+          <h1
+            className={`text-4xl md:text-6xl lg:text-7xl font-serif font-bold text-primary-foreground leading-tight mb-6 transition-all duration-700 delay-200 ${
+              loaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+            }`}
+          >
             Nous bâtissons
             <br />
             <span className="text-primary">l'avenir du Congo</span>
           </h1>
 
-          <p className="text-lg md:text-xl text-primary-foreground/80 max-w-xl mb-8 leading-relaxed">
+          <p
+            className={`text-lg md:text-xl text-primary-foreground/80 max-w-xl mb-8 leading-relaxed transition-all duration-700 delay-[400ms] ${
+              loaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+            }`}
+          >
             Rewalk Construct est votre partenaire de confiance pour la construction
             résidentielle, commerciale et les projets d'infrastructure en République
             Démocratique du Congo.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4">
-            <Button asChild size="lg" className="gap-2 text-base px-8">
+          <div
+            className={`flex flex-col sm:flex-row gap-4 transition-all duration-700 delay-[600ms] ${
+              loaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+            }`}
+          >
+            <Button asChild size="lg" className="gap-2 text-base px-8 hover:scale-105 transition-transform">
               <Link to="/projets">
                 Découvrir nos projets
                 <ArrowRight className="w-5 h-5" />
               </Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="text-base px-8 border-primary-foreground/30 bg-primary-foreground/10 text-primary-foreground hover:bg-primary-foreground/20">
+            <Button asChild size="lg" variant="outline" className="text-base px-8 border-primary-foreground/30 bg-primary-foreground/10 text-primary-foreground hover:bg-primary-foreground/20 hover:scale-105 transition-transform">
               <Link to="/contact">Demander un devis</Link>
             </Button>
           </div>
 
           {/* Stats */}
-          <div className="grid grid-cols-3 gap-8 mt-16 pt-8 border-t border-primary-foreground/20 max-w-lg">
+          <div
+            className={`grid grid-cols-3 gap-8 mt-16 pt-8 border-t border-primary-foreground/20 max-w-lg transition-all duration-700 delay-[800ms] ${
+              loaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+            }`}
+          >
             {[
               { value: "15+", label: "Années d'expérience" },
               { value: "120+", label: "Projets réalisés" },
