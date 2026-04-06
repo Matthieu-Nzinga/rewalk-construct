@@ -25,11 +25,7 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-secondary/98 backdrop-blur-lg shadow-lg h-14 md:h-16"
-          : "bg-secondary/95 backdrop-blur-md h-16 md:h-20"
-      } border-b border-secondary`}
+      className="fixed top-0 left-0 right-0 z-50 bg-secondary backdrop-blur-md h-16 md:h-20 border-b border-secondary"
     >
       <div className="container mx-auto px-4 flex items-center justify-between h-full">
         <Link to="/" className="text-xl md:text-2xl font-serif font-bold text-primary-foreground">
