@@ -69,7 +69,7 @@ const Contact = () => {
               <div className="space-y-6">
                 {[
                   { icon: MapPin, label: "Adresse", value: "Avenue du Commerce, Gombe, Kinshasa, RDC" },
-                  { icon: Phone, label: "Téléphone", value: "+243 81 234 5678" },
+                  { icon: Phone, label: "Téléphone", value: "+243 81 290 0285" },
                   { icon: Mail, label: "Email", value: "contact@rewalkconstruct.cd" },
                   { icon: Clock, label: "Horaires", value: "Lun - Sam: 8h00 - 17h00" },
                 ].map((item) => (

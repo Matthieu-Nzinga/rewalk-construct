@@ -1,32 +1,28 @@
 import AnimatedSection from "@/components/AnimatedSection";
-import teamMember1 from "@/assets/team-member-1.jpg";
-import teamMember2 from "@/assets/team-member-2.jpg";
-import teamMember3 from "@/assets/team-member-3.jpg";
-import teamMember4 from "@/assets/team-member-4.jpg";
 
 const teamMembers = [
   {
-    name: "Jean-Pierre Mukendi",
-    role: "Directeur Général",
-    image: teamMember1,
-    description: "Plus de 20 ans d'expérience dans le secteur de la construction en RDC.",
+    name: "Walker Baweni",
+    role: "Ingénieur Civil",
+    image: "https://res.cloudinary.com/dvh6uj9l2/image/upload/v1775471665/rewalk/walker_xmaa6y.jpg",
+    description: "Spécialiste en calcul de structures et conception de bâtiments.",
   },
   {
-    name: "Marie Kabila",
+    name: "Rex Matadi",
     role: "Architecte en chef",
-    image: teamMember2,
+    image: "https://res.cloudinary.com/dvh6uj9l2/image/upload/v1772802742/femar-learning/matthieu_ftvrpq.jpg",
     description: "Spécialiste en conception architecturale moderne et durable.",
   },
   {
-    name: "Patrick Lumumba",
+    name: "Clement Zangalamo",
     role: "Chef de projets",
-    image: teamMember3,
+    image: "https://res.cloudinary.com/dvh6uj9l2/image/upload/v1775471843/rewalk/djuna_gtokgp.jpg",
     description: "Expert en gestion de chantiers et coordination des équipes terrain.",
   },
   {
-    name: "Sophie Tshisekedi",
+    name: "Pepe Mbadiko",
     role: "Responsable commerciale",
-    image: teamMember4,
+    image: "https://res.cloudinary.com/dvh6uj9l2/image/upload/v1775471843/rewalk/pepe_qurthg.jpg",
     description: "Passionnée par la relation client et le développement commercial.",
   },
 ];
