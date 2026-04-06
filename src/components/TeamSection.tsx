@@ -35,7 +35,7 @@ const TeamSection = () => {
   return (
     <section className="py-20 bg-muted/30">
       <div className="container mx-auto px-4">
-        <AnimatedSection animation="fade-in">
+        <AnimatedSection>
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-4">
               Notre Équipe
@@ -48,7 +48,7 @@ const TeamSection = () => {
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {teamMembers.map((member, index) => (
-            <AnimatedSection key={member.name} animation="slide-up" delay={index * 150}>
+            <AnimatedSection key={member.name} delay={index * 150}>
               <div className="group text-center">
                 <div className="relative w-48 h-48 mx-auto mb-4 rounded-full overflow-hidden border-4 border-primary/20 group-hover:border-primary transition-colors duration-300">
                   <img
